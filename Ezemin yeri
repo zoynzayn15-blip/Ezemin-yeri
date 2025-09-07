@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezemin Yeri - Doğal Köy Ürünleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, #f6f3e7 0%, #e8dcc6 100%);
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff 0%, #f8f6f0 100%);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5a3c 0%, #a0522d 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #7a4a32 0%, #8b4513 100%);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-600 to-green-700 rounded-full flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">🌾</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Ezemin Yeri</h1>
+                        <p class="text-sm text-gray-600">Doğal Köy Ürünleri</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#anasayfa" class="text-gray-700 hover:text-green-600 font-medium transition-colors">Ana Sayfa</a>
+                    <a href="#urunler" class="text-gray-700 hover:text-green-600 font-medium transition-colors">Ürünler</a>
+                    <a href="#hakkimizda" class="text-gray-700 hover:text-green-600 font-medium transition-colors">Hakkımızda</a>
+                    <a href="#iletisim" class="text-gray-700 hover:text-green-600 font-medium transition-colors">İletişim</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-green-600 transition-colors">
+                        🛒
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="hero-bg py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold text-gray-800 mb-6">Doğanın En Saf Lezzetleri</h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Köyümüzden sofranıza, tamamen doğal ve katkısız ürünlerle sağlıklı yaşamın tadını çıkarın</p>
+            <button onclick="scrollToProducts()" class="btn-primary text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg">
+                Ürünleri Keşfet
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="urunler" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Doğal Ürünlerimiz</h3>
+                <p class="text-gray-600 text-lg">Köyümüzün en kaliteli ürünleri, doğrudan üreticiden</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Bal -->
+                <div class="product-card rounded-2xl p-6 shadow-lg">
+                    <div class="text-6xl mb-4 text-center">🍯</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2 text-center">Doğal Çiçek Balı</h4>
+                    <p class="text-gray-600 text-sm mb-4 text-center">Yaylalarımızın en saf çiçek balı, hiçbir katkı maddesi içermez</p>
+                    <div class="text-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">₺120</span>
+                        <span class="text-gray-500 text-sm">/kg</span>
+                    </div>
+                    <button onclick="addToCart('Doğal Çiçek Balı', 120)" class="w-full btn-primary text-white py-3 rounded-lg font-medium">
+                        Sepete Ekle
+                    </button>
+                </div>
+
+                <!-- Tulum Peynir -->
+                <div class="product-card rounded-2xl p-6 shadow-lg">
+                    <div class="text-6xl mb-4 text-center">🧀</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2 text-center">Tulum Peyniri</h4>
+                    <p class="text-gray-600 text-sm mb-4 text-center">Geleneksel yöntemlerle üretilen, olgunlaştırılmış tulum peyniri</p>
+                    <div class="text-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">₺180</span>
+                        <span class="text-gray-500 text-sm">/kg</span>
+                    </div>
+                    <button onclick="addToCart('Tulum Peyniri', 180)" class="w-full btn-primary text-white py-3 rounded-lg font-medium">
+                        Sepete Ekle
+                    </button>
+                </div>
+
+                <!-- Tereyağ -->
+                <div class="product-card rounded-2xl p-6 shadow-lg">
+                    <div class="text-6xl mb-4 text-center">🧈</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2 text-center">Köy Tereyağı</h4>
+                    <p class="text-gray-600 text-sm mb-4 text-center">Çiftliğimizin taze süt kremasindan üretilen doğal tereyağı</p>
+                    <div class="text-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">₺95</span>
+                        <span class="text-gray-500 text-sm">/500g</span>
+                    </div>
+                    <button onclick="addToCart('Köy Tereyağı', 95)" class="w-full btn-primary text-white py-3 rounded-lg font-medium">
+                        Sepete Ekle
+                    </button>
+                </div>
+
+                <!-- Kuru Fasulye -->
+                <div class="product-card rounded-2xl p-6 shadow-lg">
+                    <div class="text-6xl mb-4 text-center">🫘</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2 text-center">Kuru Fasulye</h4>
+                    <p class="text-gray-600 text-sm mb-4 text-center">Organik tarım ile yetiştirilen, büyük taneli beyaz fasulye</p>
+                    <div class="text-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">₺45</span>
+                        <span class="text-gray-500 text-sm">/kg</span>
+                    </div>
+                    <button onclick="addToCart('Kuru Fasulye', 45)" class="w-full btn-primary text-white py-3 rounded-lg font-medium">
+                        Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="hakkimizda" class="py-20 hero-bg">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-4xl font-bold text-gray-800 mb-8">Ezemin Yeri Hikayesi</h3>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Nesiller boyu sürdürdüğümüz geleneksel üretim yöntemleriyle, doğanın en saf lezzetlerini sofranıza getiriyoruz. 
+                    Köyümüzün bereketli topraklarında, hiçbir kimyasal madde kullanmadan yetiştirdiğimiz ürünler, 
+                    ailenizin sağlığı için en doğal seçenek.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    Ezemin Yeri olarak, kaliteyi ve doğallığı hiçbir zaman ödün vermeden, 
+                    geleneksel lezzetleri modern yaşama taşımanın gururunu yaşıyoruz.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="iletisim" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">İletişim</h3>
+                <p class="text-gray-600 text-lg">Sorularınız için bize ulaşın</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="text-center p-6 bg-gray-50 rounded-xl">
+                        <div class="text-3xl mb-3">📞</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Telefon</h4>
+                        <p class="text-gray-600">+90 555 123 45 67</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-xl">
+                        <div class="text-3xl mb-3">📧</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">E-posta</h4>
+                        <p class="text-gray-600">info@ezeminyeri.com</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-4 text-center">Mesaj Gönder</h4>
+                    <p class="text-center text-sm text-gray-600 mb-4 bg-yellow-100 p-3 rounded-lg">
+                        <strong>Demo:</strong> Bu form örnek amaçlıdır, gerçek mesaj gönderilmez.
+                    </p>
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Adınız" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <input type="email" placeholder="E-posta Adresiniz" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <textarea placeholder="Mesajınız" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                        <button type="button" onclick="showMessage()" class="w-full btn-primary text-white py-3 rounded-lg font-medium">
+                            Mesaj Gönder
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-10 h-10 bg-gradient-to-br from-green-600 to-green-700 rounded-full flex items-center justify-center">
+                    <span class="text-white text-lg">🌾</span>
+                </div>
+                <h4 class="text-2xl font-bold">Ezemin Yeri</h4>
+            </div>
+            <p class="text-gray-400 mb-6">Doğal köy ürünleri ile sağlıklı yaşam</p>
+            <p class="text-gray-500 text-sm">© 2024 Ezemin Yeri. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Sepetiniz</h3>
+            <div id="cart-items" class="space-y-3 mb-6">
+                <!-- Cart items will be added here -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold">Toplam:</span>
+                    <span id="cart-total" class="text-xl font-bold text-green-600">₺0</span>
+                </div>
+                <button onclick="closeCart()" class="w-full bg-gray-500 text-white py-3 rounded-lg font-medium mb-2">
+                    Alışverişe Devam Et
+                </button>
+                <button onclick="checkout()" class="w-full btn-primary text-white py-3 rounded-lg font-medium">
+                    Siparişi Tamamla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let cartTotal = 0;
+
+        function scrollToProducts() {
+            document.getElementById('urunler').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            showCartNotification(productName);
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotalElement.textContent = `₺${cartTotal}`;
+            
+            cartItems.innerHTML = '';
+            cart.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex justify-between items-center bg-gray-50 p-3 rounded-lg';
+                itemElement.innerHTML = `
+                    <div>
+                        <div class="font-medium">${item.name}</div>
+                        <div class="text-sm text-gray-600">${item.quantity} x ₺${item.price}</div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                        🗑️
+                    </button>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function showCartNotification(productName) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = `${productName} sepete eklendi!`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Sepetiniz boş!');
+                return;
+            }
+            
+            alert(`Siparişiniz alındı! Toplam: ₺${cartTotal}\n\nBu bir demo uygulamasıdır.`);
+            cart = [];
+            updateCartDisplay();
+            closeCart();
+        }
+
+        function showMessage() {
+            alert('Mesajınız alındı! En kısa sürede size dönüş yapacağız.\n\nBu bir demo uygulamasıdır.');
+        }
+
+        // Cart button click handler
+        document.querySelector('button[class*="🛒"]').onclick = function() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        };
+
+        // Close modal when clicking outside
+        document.getElementById('cart-modal').onclick = function(e) {
+            if (e.target === this) {
+                closeCart();
+            }
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b991f2c0b634c4',t:'MTc1NzI4MzM4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
